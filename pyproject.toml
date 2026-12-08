@@ -1,0 +1,97 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "silentdrift"
+authors = [
+    {name = "Bingxin Xu"},
+    {name = "Yuzhang Shang"},
+    {name = "Binghui Wang"},
+    {name = "Emilio Ferrara"},
+]
+description = "SilentDrift: Exploiting Action Chunking for Stealthy Backdoor Attacks on Vision-Language-Action Models"
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.8"
+keywords = ["vision-language-action models", "backdoor attack", "robotic learning", "action chunking", "trustworthy ML"]
+license = {file = "LICENSE"}
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "accelerate>=0.25.0",
+    "draccus==0.8.0",
+    "einops",
+    "h5py",
+    "huggingface_hub",
+    "imageio",
+    "json-numpy",
+    "jsonlines",
+    "matplotlib",
+    "numpy",
+    "opencv-python",
+    "peft==0.11.1",
+    "pillow",
+    "protobuf",
+    "rich",
+    "sentencepiece==0.1.99",
+    "timm==0.9.10",
+    "tokenizers==0.19.1",
+    "torch==2.2.0",
+    "torchvision==0.17.0",
+    "torchaudio==2.2.0",
+    "tqdm",
+    "transformers @ git+https://github.com/moojink/transformers-openvla-oft.git",  # bidirectional attn for parallel decoding
+    "wandb",
+    "tensorflow==2.15.0",
+    "tensorflow_datasets==4.9.3",
+    "tensorflow_graphics==2021.12.3",
+    "dlimp @ git+https://github.com/moojink/dlimp_openvla",
+    "diffusers==0.30.3",
+    "uvicorn",
+    "fastapi",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=24.2.0",
+    "gpustat",
+    "ipython",
+    "pre-commit",
+    "pytest",
+    "ruff>=0.2.2",
+]
+
+[project.urls]
+repository = "https://github.com/bingxin-xu/SilentDrift"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["silentdrift*", "backdoor*", "prismatic*"]
+exclude = ["cache", "datasets", "outputs"]
+
+[tool.setuptools.package-data]
+"prismatic" = ["py.typed"]
+
+[tool.black]
+line-length = 121
+target-version = ["py38", "py39", "py310"]
+preview = true
+
+[tool.ruff]
+line-length = 121
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["A", "B", "E", "F", "I", "RUF", "W"]
+ignore = ["F722"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["E402", "F401"]

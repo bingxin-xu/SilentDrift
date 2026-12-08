@@ -1,0 +1,35 @@
+SilentDrift
+Copyright (c) 2026 Bingxin Xu, Yuzhang Shang, Binghui Wang, Emilio Ferrara
+
+This project builds on several open-source projects. Their code is redistributed
+here under their respective licenses, with gratitude to the original authors.
+
+--------------------------------------------------------------------------------
+VLA-Adapter  (reference VLA backbone: prismatic/, vla-scripts/, experiments/,
+              rlds_dataset_builder/, pretrained_models/configs/, visualize/)
+  https://github.com/OpenHelix-Team/VLA-Adapter
+  Copyright (c) 2025 Yihao Wang, Pengxiang Ding, Lingxiao Li, Can Cui,
+  Zirui Ge, Xinyang Tong, Wenxuan Song, Han Zhao, Wei Zhao, Pengxu Hou,
+  Siteng Huang, Yifan Tang, Wenhui Wang, Ru Zhang, Jianyi Liu, Donglin Wang.
+  MIT License.
+
+--------------------------------------------------------------------------------
+OpenVLA / OpenVLA-OFT  (upstream of the VLA-Adapter training & eval stack)
+  https://github.com/openvla/openvla
+  https://github.com/moojink/openvla-oft
+  MIT License.
+
+--------------------------------------------------------------------------------
+Prismatic VLMs  (prismatic/ vision-language model scaffolding)
+  https://github.com/TRI-ML/prismatic-vlms
+  MIT License.
+
+--------------------------------------------------------------------------------
+LIBERO  (benchmark used for data generation and evaluation)
+  https://github.com/Lifelong-Robot-Learning/LIBERO
+  MIT License.
+
+--------------------------------------------------------------------------------
+The SilentDrift-specific contributions (the backbone-agnostic attack core in
+silentdrift/, and the backdoor/ data-poisoning, mixing and evaluation pipeline)
+are released under the MIT License (see LICENSE).
